@@ -1,0 +1,8 @@
+# Перевірка критеріїв приймання (FR-01)
+
+| AC | Вхідні дані | Очікуваний результат | Фактичний результат | Статус |
+| :--- | :--- | :--- | :--- | :--- |
+| **AC-01** | Заявка: `status="new"`, `technician_id=None`, `urgent=True`<br>Майстер: `id=101`, `active=True`, `on_call=True` | `assigned=True`, `technician_id=101`, `status="in_progress"` | `assigned=True`, `reason=None`, `ticket={'status': 'in_progress', 'technician_id': 101, 'urgent': True}` | **PASS** |
+| **AC-02** | Заявка: `status="new"`, `technician_id=None`, `urgent=True`<br>Майстер: `id=102`, `active=True`, `on_call=False` | `assigned=False`, причина відмови, `technician_id=None`, `status="new"` | `assigned=False`, `reason='Для термінової заявки потрібен черговий майстер'`, `ticket={'status': 'new', 'technician_id': None, 'urgent': True}` | **PASS** |
+| **AC-03** | Заявка: `status="new"`, `technician_id=None`, `urgent=False`<br>Майстер: `id=103`, `active=True`, `on_call=False` | `assigned=True`, `technician_id=103`, `status="in_progress"` | `assigned=True`, `reason=None`, `ticket={'status': 'in_progress', 'technician_id': 103, 'urgent': False}` | **PASS** |
+| **AC-04** | Заявка: `status="new"`, `technician_id=None`, `urgent=True`<br>Майстер: `id=104`, `active=False`, `on_call=True` | `assigned=False`, причина відмови, `technician_id=None`, `status="new"` | `assigned=False`, `reason='Майстер неактивний'`, `ticket={'status': 'new', 'technician_id': None, 'urgent': True}` | **PASS** |
